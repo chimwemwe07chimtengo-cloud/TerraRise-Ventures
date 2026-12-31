@@ -1,0 +1,6 @@
+{
+  "name": "TerraRise Ventures",
+  "description": "Agricultural and livestock company based in Salima, Malawi. Integrated farming offering poultry, livestock, eggs, and fresh farm produce.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
