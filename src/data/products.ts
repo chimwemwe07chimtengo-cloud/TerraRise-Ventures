@@ -45,7 +45,7 @@ export const PRODUCTS: ProductItem[] = [
     category: 'poultry',
     categoryLabel: 'Poultry',
     unitSingular: 'chicken',
-    unitPlural: 'chicken',
+    unitPlural: 'chickens',
     price: 'From MK 12,000 each',
     showPriceNote: true,
     shortDescription:
@@ -64,7 +64,7 @@ export const PRODUCTS: ProductItem[] = [
     category: 'poultry',
     categoryLabel: 'Poultry',
     unitSingular: 'chicken',
-    unitPlural: 'chicken',
+    unitPlural: 'chickens',
     price: 'Price on inquiry',
     showPriceNote: false,
     shortDescription:
@@ -82,7 +82,7 @@ export const PRODUCTS: ProductItem[] = [
     category: 'poultry',
     categoryLabel: 'Poultry',
     unitSingular: 'chicken',
-    unitPlural: 'chicken',
+    unitPlural: 'chickens',
     price: 'Price on inquiry',
     showPriceNote: false,
     shortDescription:
@@ -152,8 +152,8 @@ export const PRODUCTS: ProductItem[] = [
     name: 'Cattle',
     category: 'livestock',
     categoryLabel: 'Livestock',
-    unitSingular: 'head',
-    unitPlural: 'head',
+    unitSingular: 'cow',
+    unitPlural: 'cattle',
     price: 'Price on inquiry',
     showPriceNote: false,
     shortDescription:

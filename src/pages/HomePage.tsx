@@ -134,7 +134,7 @@ export function HomePage({
 
   return (
     <div className="w-full bg-[#FFFFFF] text-[#303B45]">
-      {/* 1. Full-bleed Sideways Sliding Hero Carousel with Navy Overlay */}
+      {/* 1. Full-bleed Vertical Sliding Hero Carousel with Navy Overlay */}
       <section className="relative flex min-h-[440px] w-full items-center overflow-hidden bg-[#17324D] sm:min-h-[500px] lg:min-h-[580px]">
         <AnimatePresence initial={false}>
           <motion.img
@@ -143,9 +143,9 @@ export function HomePage({
             alt={currentHero.alt}
             fetchPriority={activeSlide === 0 ? 'high' : 'auto'}
             referrerPolicy="no-referrer"
-            initial={{ x: '100%' }}
-            animate={{ x: '0%' }}
-            exit={{ x: '-100%' }}
+            initial={{ y: '100%' }}
+            animate={{ y: '0%' }}
+            exit={{ y: '-100%' }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className={`absolute inset-0 h-full w-full object-cover ${currentHero.position}`}
           />
@@ -160,7 +160,7 @@ export function HomePage({
             transition={{ duration: 0.5, ease: EASE_SETTLE }}
           >
             <h1 className="font-display text-[32px] leading-[1.08] font-extrabold tracking-[-0.03em] text-white sm:text-[42px] lg:text-[54px]">
-              Fresh from our farm to your community.
+              Growing Today. Feeding Tomorrow.
             </h1>
 
             <p className="mt-4 max-w-xl font-sans text-[16px] leading-[1.6] text-[#EDF2F7] sm:mt-5 sm:text-[18px]">
@@ -307,18 +307,11 @@ export function HomePage({
                 current stock, pricing, and collection scheduling.
               </p>
 
-              <div className="mt-7 grid max-w-md grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('about')}
-                  className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center rounded-[100px] bg-[#17324D] px-6 py-3.5 font-sans text-[15px] leading-none font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#102438]"
-                >
-                  Learn more
-                </button>
+              <div className="mt-7 grid max-w-md grid-cols-1 gap-3">
                 <button
                   type="button"
                   onClick={() => onNavigate('contact')}
-                  className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center rounded-[100px] bg-[#F1F4F6] px-6 py-3.5 font-sans text-[15px] leading-none font-semibold text-[#17324D] whitespace-nowrap transition-colors hover:bg-[#E2E8EE]"
+                  className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center rounded-[100px] bg-[#17324D] px-6 py-3.5 font-sans text-[15px] leading-none font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#102438]"
                 >
                   Contact our team
                 </button>

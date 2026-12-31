@@ -8,7 +8,7 @@ const BASE = import.meta.env.BASE_URL;
 
 export const SITE_CONFIG = {
   companyName: 'TerraRise Ventures',
-  tagline: 'Integrated Farming. Sustainability. Livestock & Crops.',
+  tagline: 'Growing Today. Feeding Tomorrow.',
   location: 'Salima, Malawi',
   regionDescription: 'Central Region, Malawi',
 
@@ -28,7 +28,7 @@ export const SITE_CONFIG = {
   // Business highlights shown in the horizontal strip below the hero.
   // Confirm these figures with client records before final launch.
   businessHighlights: [
-    { value: '500+', label: 'Broilers per batch' },
+    { value: '500+', label: 'healthy chickens raised, 3-4kg per chicken' },
     { value: '100+', label: 'Egg trays weekly' },
     { value: '50+', label: 'Customers supplied' },
   ],
@@ -40,11 +40,11 @@ export const SITE_CONFIG = {
    */
   photos: {
     // [TEMPORARY] Full-width hero background slides (all 16:9) — replace with real client photographs anytime
-    heroFarmAerial: `${BASE}src/assets/images/hero_medium_farm_aerial_1798736340798.jpg`,
-    heroLocalChickens: `${BASE}src/assets/images/hero_medium_chickens_1798736341696.jpg`,
-    heroCropsField: `${BASE}src/assets/images/hero_medium_crops_1798736341741.jpg`,
-    heroFarmLivestock: `${BASE}src/assets/images/hero_medium_livestock_1798736342857.jpg`,
-    heroBrandedDelivery: `${BASE}src/assets/images/hero_delivery_final_1798736073459.jpg`,
+    heroFarmAerial: `${BASE}assets/hero-farm-aerial.jpg`,
+    heroLocalChickens: `${BASE}assets/hero-local-chickens.jpg`,
+    heroCropsField: `${BASE}assets/hero-crops-field.jpg`,
+    heroFarmLivestock: `${BASE}assets/hero-farm-livestock.jpg`,
+    heroBrandedDelivery: `${BASE}assets/hero-branded-delivery.jpg`,
 
     // [TEMPORARY] Homepage category showcase imagery (4:3)
     categoryPoultry: `${BASE}src/assets/images/category_poultry_showcase_1798703126407.jpg`,
