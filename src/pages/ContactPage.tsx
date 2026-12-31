@@ -1,16 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { SITE_CONFIG, buildMailtoUrl, buildWhatsAppUrl } from '../data/siteConfig';
-import { BackLink } from '../components/BackLink';
 import { Reveal } from '../components/Reveal';
 import { FacebookIcon, WhatsAppIcon } from '../components/SocialIcons';
-import type { PageRoute } from '../components/Navbar';
 
-interface ContactPageProps {
-  onNavigate: (page: PageRoute) => void;
-}
-
-export function ContactPage({ onNavigate }: ContactPageProps) {
+export function ContactPage() {
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
   const [message, setMessage] = useState('');
@@ -67,7 +61,6 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
       {/* Page Header */}
       <section className="bg-[#F1F4F6] py-10 sm:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <BackLink label="Back to Home" onClick={() => onNavigate('home')} className="mb-4" />
           <Reveal>
             <p className="font-sans text-[13px] font-semibold text-[#B85314]">Contact</p>
             <h1 className="mt-1.5 font-display text-[30px] leading-[1.12] font-extrabold text-[#17324D] sm:text-[42px]">

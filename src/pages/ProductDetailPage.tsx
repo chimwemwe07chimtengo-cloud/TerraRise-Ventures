@@ -2,20 +2,13 @@ import { useState } from 'react';
 import { Minus, Plus, Sprout } from 'lucide-react';
 import { PRODUCTS, makeOrderMessage } from '../data/products';
 import { buildWhatsAppUrl } from '../data/siteConfig';
-import { BackLink } from '../components/BackLink';
 import { WhatsAppIcon } from '../components/SocialIcons';
 
 interface ProductDetailPageProps {
   productId: string;
-  onBackToProducts: () => void;
-  onBackToHome: () => void;
 }
 
-export function ProductDetailPage({
-  productId,
-  onBackToProducts,
-  onBackToHome,
-}: ProductDetailPageProps) {
+export function ProductDetailPage({ productId }: ProductDetailPageProps) {
   const product = PRODUCTS.find((p) => p.id === productId) ?? PRODUCTS[0];
   const [quantity, setQuantity] = useState(1);
   const [imgFailed, setImgFailed] = useState(false);
@@ -34,12 +27,6 @@ export function ProductDetailPage({
 
   return (
     <div className="w-full bg-[#F1F4F6] pb-24 text-[#303B45]">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 pt-6 sm:px-6 lg:px-8">
-        <BackLink label="Back to Home" onClick={onBackToHome} />
-        <span className="text-[#17324D]/25" aria-hidden="true">/</span>
-        <BackLink label="Back to Products" onClick={onBackToProducts} />
-      </div>
-
       <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
         <div className="grid grid-cols-1 items-stretch overflow-hidden rounded-[8px] bg-[#FFFFFF] lg:grid-cols-12">
           <div className="aspect-[4/3] w-full overflow-hidden bg-[#E6ECF2] lg:col-span-7 lg:aspect-auto lg:min-h-[440px]">

@@ -1,5 +1,4 @@
 import { SITE_CONFIG } from '../data/siteConfig';
-import { BackLink } from '../components/BackLink';
 import { Reveal } from '../components/Reveal';
 import type { PageRoute } from '../components/Navbar';
 
@@ -13,7 +12,6 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       {/* Page header */}
       <section className="bg-[#F1F4F6] py-10 sm:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <BackLink label="Back to Home" onClick={() => onNavigate('home')} className="mb-4" />
           <Reveal>
             <p className="font-sans text-[13px] font-semibold text-[#B85314]">About</p>
             <h1 className="mt-1.5 max-w-3xl font-display text-[30px] leading-[1.12] font-extrabold text-[#17324D] sm:text-[42px]">

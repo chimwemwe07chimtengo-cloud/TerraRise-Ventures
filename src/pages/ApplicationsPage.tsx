@@ -1,14 +1,8 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { Mail } from 'lucide-react';
 import { SITE_CONFIG, buildMailtoUrl, buildWhatsAppUrl } from '../data/siteConfig';
-import { BackLink } from '../components/BackLink';
 import { Reveal } from '../components/Reveal';
 import { WhatsAppIcon } from '../components/SocialIcons';
-import type { PageRoute } from '../components/Navbar';
-
-interface ApplicationsPageProps {
-  onNavigate: (page: PageRoute) => void;
-}
 
 const OPEN_ROLES = [
   {
@@ -37,7 +31,7 @@ const OPEN_ROLES = [
   },
 ];
 
-export function ApplicationsPage({ onNavigate }: ApplicationsPageProps) {
+export function ApplicationsPage() {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [note, setNote] = useState('');
@@ -129,7 +123,6 @@ export function ApplicationsPage({ onNavigate }: ApplicationsPageProps) {
       {/* Page Header */}
       <section className="bg-[#F1F4F6] py-10 sm:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <BackLink label="Back to Home" onClick={() => onNavigate('home')} className="mb-4" />
           <Reveal>
             <p className="font-sans text-[13px] font-semibold text-[#B85314]">Applications</p>
             <h1 className="mt-1.5 font-display text-[30px] leading-[1.12] font-extrabold text-[#17324D] sm:text-[42px]">

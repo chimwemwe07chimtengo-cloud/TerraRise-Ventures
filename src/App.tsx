@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Navbar, type PageRoute } from './components/Navbar';
+import { BreadcrumbBar } from './components/BreadcrumbBar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -139,6 +140,17 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#303B45]">
         <Navbar activePage={navActivePage} onNavigate={handleNavigate} />
+        {route.page !== 'home' && (
+          <BreadcrumbBar
+            page={route.page}
+            productName={
+              route.page === 'product-detail'
+                ? PRODUCTS.find((product) => product.id === route.productId)?.name
+                : undefined
+            }
+            onNavigate={handleNavigate}
+          />
+        )}
 
         <main className="flex-1">
           <AnimatePresence mode="wait">
@@ -159,27 +171,16 @@ export default function App() {
               {route.page === 'about' && <AboutPage onNavigate={handleNavigate} />}
               {route.page === 'products' && (
                 <ProductsPage
-                  onNavigate={handleNavigate}
                   onOpenProduct={handleOpenProduct}
                   initialCategory={productCategory}
                   onCategoryChange={setProductCategory}
                 />
               )}
               {route.page === 'product-detail' && route.productId && (
-                <ProductDetailPage
-                  productId={route.productId}
-                  onBackToProducts={() => {
-                    setRoute({ page: 'products' });
-                    if (window.location.hash !== '#/products') {
-                      window.history.pushState(null, '', '#/products');
-                    }
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  onBackToHome={() => handleNavigate('home')}
-                />
+                <ProductDetailPage productId={route.productId} />
               )}
-              {route.page === 'applications' && <ApplicationsPage onNavigate={handleNavigate} />}
-              {route.page === 'contact' && <ContactPage onNavigate={handleNavigate} />}
+              {route.page === 'applications' && <ApplicationsPage />}
+              {route.page === 'contact' && <ContactPage />}
             </motion.div>
           </AnimatePresence>
         </main>
