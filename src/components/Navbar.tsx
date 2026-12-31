@@ -65,20 +65,14 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                 key={item.id}
                 type="button"
                 onClick={() => handleSelect(item.id)}
-                className={`relative shrink-0 cursor-pointer py-2 font-sans text-[15px] leading-none font-medium whitespace-nowrap transition-colors ${
-                  isActive ? 'text-[#17324D]' : 'text-[#303B45] hover:text-[#17324D]'
+                className={`shrink-0 cursor-pointer rounded-[100px] border px-3 py-2 font-sans text-[15px] leading-none font-medium whitespace-nowrap transition-colors ${
+                  isActive
+                    ? 'border-[#E77B32] text-[#E77B32]'
+                    : 'border-transparent text-[#303B45] hover:text-[#17324D]'
                 }`}
                 aria-current={isActive ? 'page' : undefined}
               >
                 {item.label}
-                {isActive && (
-                  <motion.span
-                    layoutId="nav-underline"
-                    aria-hidden="true"
-                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute right-0 -bottom-[2px] left-0 h-[2px] bg-[#E77B32]"
-                  />
-                )}
               </button>
             );
           })}

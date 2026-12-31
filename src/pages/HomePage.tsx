@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { MapPin, Phone } from 'lucide-react';
 import { PRODUCTS, PRODUCT_SECTIONS, type ProductCategory } from '../data/products';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../data/siteConfig';
@@ -109,48 +109,75 @@ export function HomePage({
   onOpenProduct,
 }: HomePageProps) {
   const [lightboxPhoto, setLightboxPhoto] = useState<LightboxPhoto | null>(null);
-  const [activeSlide, setActiveSlide] = useState(0);
+  const [heroSlideState, setHeroSlideState] = useState<{
+    activeSlide: number;
+    previousSlide: number | null;
+  }>({ activeSlide: 0, previousSlide: null });
+  const touchStartX = useRef<number | null>(null);
+  const { activeSlide, previousSlide } = heroSlideState;
+  const advanceSlide = useCallback(() => {
+    setHeroSlideState((current) => ({
+      activeSlide: (current.activeSlide + 1) % HERO_SLIDES.length,
+      previousSlide: current.activeSlide,
+    }));
+  }, []);
 
   useEffect(() => {
-    // Preload remaining slides so 60-second vertical transitions never flash blank
-    HERO_SLIDES.slice(1).forEach((slide) => {
-      const img = new Image();
-      img.src = slide.src;
-    });
-
     const timer = window.setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+      advanceSlide();
     }, HERO_INTERVAL_MS);
 
     return () => window.clearInterval(timer);
-  }, []);
+  }, [advanceSlide]);
 
   const broilers = PRODUCTS.find((p) => p.id === 'broilers')!;
   const localChickens = PRODUCTS.find((p) => p.id === 'local-chickens')!;
   const eggs = PRODUCTS.find((p) => p.id === 'eggs')!;
 
   const whatsappUrl = buildWhatsAppUrl(SITE_CONFIG.generalInquiryMessage);
-  const currentHero = HERO_SLIDES[activeSlide];
 
   return (
     <div className="w-full bg-[#FFFFFF] text-[#303B45]">
-      {/* 1. Full-bleed Vertical Sliding Hero Carousel with Navy Overlay */}
-      <section className="relative flex min-h-[440px] w-full items-center overflow-hidden bg-[#17324D] sm:min-h-[500px] lg:min-h-[580px]">
-        <AnimatePresence initial={false}>
-          <motion.img
-            key={currentHero.src}
-            src={currentHero.src}
-            alt={currentHero.alt}
-            fetchPriority={activeSlide === 0 ? 'high' : 'auto'}
-            referrerPolicy="no-referrer"
-            initial={{ y: '100%' }}
-            animate={{ y: '0%' }}
-            exit={{ y: '-100%' }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className={`absolute inset-0 h-full w-full object-cover ${currentHero.position}`}
-          />
-        </AnimatePresence>
-        <div className="hero-overlay absolute inset-0" aria-hidden="true" />
+      {/* 1. Full-bleed crossfade hero carousel with navy overlay */}
+      <section
+        className="relative flex min-h-[440px] w-full items-center overflow-hidden bg-[#17324D] [touch-action:pan-y] sm:min-h-[500px] lg:min-h-[580px]"
+        onTouchStart={(event) => {
+          touchStartX.current = event.changedTouches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(event) => {
+          const startX = touchStartX.current;
+          const endX = event.changedTouches[0]?.clientX;
+          touchStartX.current = null;
+          if (startX !== null && endX !== undefined && startX - endX >= 40) {
+            advanceSlide();
+          }
+        }}
+      >
+        {HERO_SLIDES.map((slide, slideIndex) => {
+          const isActive = slideIndex === activeSlide;
+          const isPrevious = slideIndex === previousSlide;
+
+          return (
+            <motion.img
+              key={slide.src}
+              src={slide.src}
+              alt={isActive ? slide.alt : ''}
+              aria-hidden={!isActive}
+              loading="eager"
+              fetchPriority={slideIndex === 0 ? 'high' : 'auto'}
+              referrerPolicy="no-referrer"
+              initial={false}
+              animate={{ opacity: isActive || isPrevious ? 1 : 0 }}
+              transition={{ duration: 0.45, ease: 'easeInOut' }}
+              style={{
+                zIndex: isActive ? 3 : isPrevious ? 2 : 1,
+                pointerEvents: 'none',
+              }}
+              className={`absolute inset-0 h-full w-full object-cover ${slide.position}`}
+            />
+          );
+        })}
+        <div className="hero-overlay absolute inset-0 z-[4]" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <motion.div
@@ -186,6 +213,22 @@ export function HomePage({
               </button>
             </div>
           </motion.div>
+        </div>
+        <div
+          className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2"
+          role="group"
+          aria-label="Hero image slides"
+        >
+          {HERO_SLIDES.map((slide, slideIndex) => (
+            <span
+              key={slide.src}
+              aria-label={`Slide ${slideIndex + 1}${slideIndex === activeSlide ? ', active' : ''}`}
+              aria-current={slideIndex === activeSlide ? 'true' : undefined}
+              className={`h-2 w-2 rounded-full transition-opacity duration-200 ${
+                slideIndex === activeSlide ? 'bg-white opacity-100' : 'bg-white opacity-50'
+              }`}
+            />
+          ))}
         </div>
       </section>
 

@@ -129,9 +129,7 @@ export function ProductDetailPage({
                     <Plus className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
-                {!(product.category === 'poultry' && product.id !== 'eggs') && (
-                  <span className="font-sans text-[14px] text-[#566573]">{unitLabel}</span>
-                )}
+                <span className="font-sans text-[14px] text-[#566573]">{unitLabel}</span>
               </div>
 
               <a
