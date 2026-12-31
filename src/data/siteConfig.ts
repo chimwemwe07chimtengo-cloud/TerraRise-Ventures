@@ -3,6 +3,9 @@
  * Replace contact details, metrics, or temporary preview imagery here anytime.
  */
 
+// Site root: '/TerraRise-Ventures/' on GitHub Pages (set in vite.config.ts).
+const BASE = import.meta.env.BASE_URL;
+
 export const SITE_CONFIG = {
   companyName: 'TerraRise Ventures',
   tagline: 'Integrated Farming. Sustainability. Livestock & Crops.',
@@ -37,32 +40,32 @@ export const SITE_CONFIG = {
    */
   photos: {
     // [TEMPORARY] Full-width hero background slides (all 16:9) — replace with real client photographs anytime
-    heroFarmAerial: '/src/assets/images/hero_medium_farm_aerial_1798736340798.jpg',
-    heroLocalChickens: '/src/assets/images/hero_medium_chickens_1798736341696.jpg',
-    heroCropsField: '/src/assets/images/hero_medium_crops_1798736341741.jpg',
-    heroFarmLivestock: '/src/assets/images/hero_medium_livestock_1798736342857.jpg',
-    heroBrandedDelivery: '/src/assets/images/hero_delivery_final_1798736073459.jpg',
+    heroFarmAerial: `${BASE}src/assets/images/hero_medium_farm_aerial_1798736340798.jpg`,
+    heroLocalChickens: `${BASE}src/assets/images/hero_medium_chickens_1798736341696.jpg`,
+    heroCropsField: `${BASE}src/assets/images/hero_medium_crops_1798736341741.jpg`,
+    heroFarmLivestock: `${BASE}src/assets/images/hero_medium_livestock_1798736342857.jpg`,
+    heroBrandedDelivery: `${BASE}src/assets/images/hero_delivery_final_1798736073459.jpg`,
 
     // [TEMPORARY] Homepage category showcase imagery (4:3)
-    categoryPoultry: '/src/assets/images/category_poultry_showcase_1798703126407.jpg',
-    categoryLivestock: '/src/assets/images/category_livestock_showcase_1798703127302.jpg',
-    categoryProduce: '/src/assets/images/category_produce_showcase_1798703126968.jpg',
+    categoryPoultry: `${BASE}src/assets/images/category_poultry_showcase_1798703126407.jpg`,
+    categoryLivestock: `${BASE}src/assets/images/category_livestock_showcase_1798703127302.jpg`,
+    categoryProduce: `${BASE}src/assets/images/category_produce_showcase_1798703126968.jpg`,
 
     // Supplied farm photographs / gallery assets
-    broilersHouseWide: '/assets/aistudio/Gemini_Generated_Image_e1f979ee3257fdc7__3__96284402.jpeg',
-    broilersFlockWide: '/assets/aistudio/Gemini_Generated_Image_e1f979ee3257fdc7__2__49090811.jpeg',
-    broilersVertical: '/assets/aistudio/Gemini_Generated_Image_e1f979ee3257fdc7_b6390070.jpeg',
-    localChickens: '/assets/aistudio/Gemini_Generated_Image_e1f979ee3257fdc7__1__8412a91c.jpeg',
+    broilersHouseWide: `${BASE}assets/aistudio/Gemini_Generated_Image_e1f979ee3257fdc7__3__96284402.jpeg`,
+    broilersFlockWide: `${BASE}assets/aistudio/Gemini_Generated_Image_e1f979ee3257fdc7__2__49090811.jpeg`,
+    broilersVertical: `${BASE}assets/aistudio/Gemini_Generated_Image_e1f979ee3257fdc7_b6390070.jpeg`,
+    localChickens: `${BASE}assets/aistudio/Gemini_Generated_Image_e1f979ee3257fdc7__1__8412a91c.jpeg`,
 
     // [TEMPORARY] Individual product photographs (4:3)
-    productLayers: '/src/assets/images/product_layers_1798553044071.jpg',
-    productEggs: '/src/assets/images/product_eggs_1798553043361.jpg',
-    productPigs: '/src/assets/images/product_pigs_1798553044798.jpg',
-    productGoats: '/src/assets/images/product_goats_1798553044270.jpg',
-    productCattle: '/src/assets/images/product_cattle_1798553045591.jpg',
-    productTomatoes: '/src/assets/images/product_tomatoes_1798553045026.jpg',
-    productBananas: '/src/assets/images/product_bananas_1798570972509.jpg',
-    productOtherProduce: '/src/assets/images/product_other_produce_1798570972208.jpg',
+    productLayers: `${BASE}src/assets/images/product_layers_1798553044071.jpg`,
+    productEggs: `${BASE}src/assets/images/product_eggs_1798553043361.jpg`,
+    productPigs: `${BASE}src/assets/images/product_pigs_1798553044798.jpg`,
+    productGoats: `${BASE}src/assets/images/product_goats_1798553044270.jpg`,
+    productCattle: `${BASE}src/assets/images/product_cattle_1798553045591.jpg`,
+    productTomatoes: `${BASE}src/assets/images/product_tomatoes_1798553045026.jpg`,
+    productBananas: `${BASE}src/assets/images/product_bananas_1798570972509.jpg`,
+    productOtherProduce: `${BASE}src/assets/images/product_other_produce_1798570972208.jpg`,
   },
 } as const;
 
