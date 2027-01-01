@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Navbar, type PageRoute } from './components/Navbar';
 import { BreadcrumbBar } from './components/BreadcrumbBar';
@@ -21,9 +21,7 @@ interface AppRouteState {
 function getRouteFromHash(): AppRouteState {
   if (typeof window === 'undefined') return { page: 'home' };
   const raw = window.location.hash.trim();
-  if (raw === '#about') return { page: 'home' };
   const cleaned = raw.replace(/^#\/?/, '').trim();
-  if (cleaned === 'about') return { page: 'home' };
   if (cleaned.startsWith('product/')) {
     const id = cleaned.replace('product/', '').toLowerCase();
     if (PRODUCTS.some((p) => p.id === id)) {
@@ -34,35 +32,11 @@ function getRouteFromHash(): AppRouteState {
   return { page: VALID_ROUTES.includes(lower) ? lower : 'home' };
 }
 
-function scrollToAboutAnchor() {
-  const target = document.getElementById('about');
-  if (target) {
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    return true;
-  }
-  return false;
-}
-
 export default function App() {
   const [route, setRoute] = useState<AppRouteState>(() => getRouteFromHash());
   const [productCategory, setProductCategory] = useState<ProductCategory>('all');
-  const pendingAboutScroll = useRef(
-    typeof window !== 'undefined' && window.location.hash.trim() === '#about'
-  );
-
   useEffect(() => {
     const onHashChange = () => {
-      const hash = window.location.hash.trim();
-      if (hash === '#about') {
-        pendingAboutScroll.current = true;
-        setRoute({ page: 'home' });
-        setTimeout(() => {
-          if (pendingAboutScroll.current && scrollToAboutAnchor()) {
-            pendingAboutScroll.current = false;
-          }
-        }, 120);
-        return;
-      }
       setRoute(getRouteFromHash());
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
@@ -70,37 +44,11 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  useEffect(() => {
-    if (route.page === 'home' && pendingAboutScroll.current) {
-      const timer = window.setTimeout(() => {
-        if (scrollToAboutAnchor()) {
-          pendingAboutScroll.current = false;
-        }
-      }, 320);
-      return () => window.clearTimeout(timer);
-    }
-  }, [route.page]);
-
   const handleNavigate = (page: PageRoute) => {
-    if (page === 'about') {
-      const nextHash = '#about';
-      if (window.location.hash !== nextHash) {
-        window.history.pushState(null, '', nextHash);
-      }
-      if (route.page === 'home') {
-        scrollToAboutAnchor();
-      } else {
-        pendingAboutScroll.current = true;
-        setRoute({ page: 'home' });
-      }
-      return;
-    }
-
     if (page === 'products') {
       setProductCategory('all');
     }
 
-    pendingAboutScroll.current = false;
     setRoute({ page });
     const nextHash = page === 'home' ? '#/' : `#/${page}`;
     if (window.location.hash !== nextHash) {
@@ -111,7 +59,6 @@ export default function App() {
 
   const handleNavigateCategory = (category: ProductCategory) => {
     setProductCategory(category);
-    pendingAboutScroll.current = false;
     setRoute({ page: 'products' });
     const nextHash = '#/products';
     if (window.location.hash !== nextHash) {
@@ -121,7 +68,6 @@ export default function App() {
   };
 
   const handleOpenProduct = (productId: string) => {
-    pendingAboutScroll.current = false;
     setRoute({ page: 'product-detail', productId });
     const nextHash = `#/product/${productId}`;
     if (window.location.hash !== nextHash) {
